@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تطبيقات المحامي</title>
+<style>
+  :root { --ink:#12263a; --muted:#5b6b7b; --bg:#f6f3ec; --card:#fffdf8; --line:#e3dccd; --accent:#1f4e5f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:48px 20px 24px; text-align:center; }
+  header h1 { margin:0 0 8px; font-size:30px; }
+  header p { margin:0; color:var(--muted); }
+  .grid { display:grid; gap:18px; max-width:1060px; margin:0 auto; padding:8px 20px 48px; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; display:flex; flex-direction:column; }
+  .card h2 { margin:0 0 6px; font-size:20px; }
+  .card .tag { font-size:12px; color:var(--muted); margin-bottom:12px; }
+  .card p { margin:0 0 16px; line-height:1.7; font-size:15px; }
+  .meta { font-size:13px; color:var(--muted); margin-bottom:14px; }
+  .btn { display:block; text-align:center; text-decoration:none; background:var(--accent); color:#fff; padding:12px 16px; border-radius:10px; font-weight:600; margin-top:auto; }
+  .btn.secondary { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+  .note { max-width:1060px; margin:0 auto 40px; padding:0 20px; color:var(--muted); font-size:14px; line-height:1.9; }
+  .badge { display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; background:#e8f0e9; color:#2c6e49; margin-inline-start:8px; }
+  .badge.test { background:#fdf0d5; color:#8a5a00; }
+</style>
+</head>
+<body>
+<header>
+  <h1>تطبيقات المحامي</h1>
+  <p>تطبيقات أندرويد للعمل القانوني اليومي، بالعربي، وتشتغل من غير إنترنت.</p>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>ميعاد <span class="badge">موقّع</span></h2>
+    <div class="tag">حساب المواعيد القانونية</div>
+    <p>يحسب الميعاد الإجرائي بالأيام، ويعرض الطريق كله: الواقعة، القاعدة، أثر العطلات، والسند القانوني.</p>
+    <div class="meta">الإصدار 1.1.4 · أندرويد 7+</div>
+    <a class="btn" href="https://github.com/matef-hub/Egyptian-Legal-Deadlines-Calculator/releases/download/v1.1.4/meead-1.1.4.apk">تحميل</a>
+  </div>
+
+  <div class="card">
+    <h2>الأجندة القضائية <span class="badge test">تجريبي</span></h2>
+    <div class="tag">جلسات وتوكيلات وأوراق محضرين</div>
+    <p>جلساتك اليومية، التوكيلات، أوراق المحضرين والأعمال الإدارية، مع استرجاع بيانات الجلسة السابقة برقم الدعوى.</p>
+    <div class="meta">نسخة تجريبية · حوالي 100 ميجا · أندرويد 7+</div>
+    <a class="btn" href="https://github.com/matef-hub/agenda/releases/download/v0.1.0-test.2/app-arm64-v8a-debug.apk">تحميل</a>
+  </div>
+
+  <div class="card">
+    <h2>SmartLawyer <span class="badge test">تجريبي</span></h2>
+    <div class="tag">عملاء وقضايا وجلسات</div>
+    <p>بيانات العملاء والقضايا والجلسات في مكان واحد على الموبايل.</p>
+    <div class="meta">نسخة تجريبية · أندرويد 8+</div>
+    <a class="btn" href="https://github.com/matef-hub/SmartLawyer/releases/download/v0.1.0-test.1/app-debug.apk">تحميل</a>
+  </div>
+
+  <div class="card">
+    <h2>أجندة المحامي الذكية <span class="badge test">تجريبي</span></h2>
+    <div class="tag">أجندة المحاكم اليومية</div>
+    <p>جلسات النهارده ومواعيدها، بيانات القضية، حالة الجلسة، وإحصائيات سريعة، مع نسخ احتياطي اختياري على Google Drive.</p>
+    <div class="meta">نسخة تجريبية · أندرويد 7+</div>
+    <a class="btn" href="https://github.com/matef-hub/SmartLawyerAgenda/releases/download/v0.1.0-test.1/app-debug.apk">تحميل</a>
+  </div>
+</div>
+
+<div class="note">
+  النسخ المعلّمة بـ«تجريبي» مش نسخ متجر، وبتتثبت بالسماح بالتثبيت من مصدر غير معروف على الموبايل.<br>
+  لو التحميل مفتحش معاك، افتح اللينك من متصفح الموبايل نفسه.
+</div>
+</body>
+</html>
