@@ -5,115 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f3ec">
 <title>تطبيقات المحامي</title>
-<meta name="description" content="تطبيقات أندرويد للعمل القانوني اليومي: الأجندة القضائية، ميعاد، SmartLawyer، أجندة المحامي الذكية. بالعربي، وتشتغل من غير إنترنت.">
+<meta name="description" content="تطبيقات أندرويد للعمل القانوني اليومي، بالعربي، وتشتغل من غير إنترنت.">
+<link rel="stylesheet" href="style.css">
 <style>
-  :root { --ink:#12263a; --muted:#5b6b7b; --bg:#f6f3ec; --card:#fffdf8; --line:#e3dccd; --accent:#1f4e5f; }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; font-family:"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--ink); -webkit-text-size-adjust:100%; }
-  img { max-width:100%; }
-  a { color:inherit; }
-
-  /* ---------- top bar ---------- */
-  .bar { position:sticky; top:0; z-index:20; background:rgba(246,243,236,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
-  .bar::after { content:""; position:absolute; inset-inline-start:0; bottom:-1px; height:2px; width:100%; background:var(--accent); transform:scaleX(var(--progress,0)); transform-origin:right center; opacity:.75; transition:transform .1s linear; }
-  .bar-in { display:flex; align-items:center; gap:10px; max-width:1060px; margin:0 auto; padding:8px 14px; }
-  .bar-title { font-weight:700; font-size:15px; white-space:nowrap; }
-  .chips { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; padding:2px; -webkit-mask-image:linear-gradient(to left, #000 calc(100% - 26px), transparent); mask-image:linear-gradient(to left, #000 calc(100% - 26px), transparent); }
-  .chips::-webkit-scrollbar { display:none; }
-  .chip { flex:0 0 auto; font-size:13px; text-decoration:none; color:var(--muted); border:1px solid var(--line); background:var(--card); padding:6px 12px; border-radius:999px; transition:color .25s, border-color .25s, background .25s, transform .25s; }
-  .chip:hover { transform:translateY(-1px); color:var(--ink); }
-  .chip.on { color:#fff; background:var(--accent); border-color:var(--accent); }
-  @media (max-width:560px) {
-    .bar-title { display:none; }
-    .bar-in { padding:6px 10px; }
-    .chips { display:grid; grid-template-columns:1fr 1fr; gap:6px; overflow:visible; -webkit-mask-image:none; mask-image:none; }
-    .chip { font-size:12px; padding:6px 6px; text-align:center; white-space:nowrap; }
-  }
-
-  /* ---------- hero ---------- */
-  .hero { position:relative; overflow:hidden; padding:56px 20px 34px; text-align:center; }
-  .hero::before, .hero::after { content:""; position:absolute; width:420px; height:420px; border-radius:50%; filter:blur(10px); opacity:.55; pointer-events:none; }
-  .hero::before { background:radial-gradient(circle at 50% 50%, #dfe9e6, rgba(223,233,230,0)); top:-160px; inset-inline-start:-120px; animation:drift 22s ease-in-out infinite alternate; }
-  .hero::after { background:radial-gradient(circle at 50% 50%, #efe6d2, rgba(239,230,210,0)); bottom:-200px; inset-inline-end:-140px; animation:drift 26s ease-in-out infinite alternate-reverse; }
-  @keyframes drift { from { transform:translate3d(0,0,0) scale(1); } to { transform:translate3d(40px,30px,0) scale(1.15); } }
-  .hero-in { position:relative; max-width:720px; margin:0 auto; }
-  .hero h1 { margin:0 0 10px; font-size:34px; letter-spacing:-.2px; }
-  .hero p { margin:0 auto; color:var(--muted); font-size:16px; line-height:1.9; max-width:560px; }
-  .hero .sub { margin-top:16px; font-size:13px; color:var(--muted); display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap; }
-  .dot-sep { width:4px; height:4px; border-radius:50%; background:var(--line); display:inline-block; }
-  .cue { display:inline-flex; align-items:center; gap:8px; margin-top:22px; font-size:13px; color:var(--accent); text-decoration:none; }
-  .cue span { display:inline-block; width:26px; height:26px; border:1px solid var(--accent); border-radius:50%; position:relative; }
-  .cue span::after { content:""; position:absolute; inset-inline-start:50%; top:8px; width:6px; height:6px; margin-inline-start:-3px; border-inline-end:1.5px solid var(--accent); border-block-end:1.5px solid var(--accent); transform:rotate(45deg); animation:bob 1.8s ease-in-out infinite; }
-  @keyframes bob { 0%,100% { transform:rotate(45deg) translate(0,0); } 50% { transform:rotate(45deg) translate(3px,3px); } }
-  @media (max-width:400px) { .hero h1 { font-size:29px; } .head h2 { font-size:23px; } }
-
-  /* ---------- app sections ---------- */
-  .app { display:grid; grid-template-columns:1fr; gap:26px; align-items:center; max-width:1060px; margin:0 auto; padding:34px 20px; }
-  @media (min-width:820px) {
-    .app { grid-template-columns:1.05fr .95fr; gap:56px; padding:52px 24px; }
-    .app.flip .copy { order:2; }
-    .app.flip .visual { order:1; }
-  }
-  .app + .app { border-top:1px solid var(--line); }
-  .copy { min-width:0; }
-  .head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
-  .head h2 { margin:0; font-size:26px; }
-  .one { margin:0 0 18px; font-size:17px; line-height:1.9; }
-  .badge { display:inline-block; font-size:12px; padding:3px 9px; border-radius:999px; background:#e8f0e9; color:#2c6e49; }
-  .badge.test { background:#fdf0d5; color:#8a5a00; }
-
-  .cta { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
-  .btn { display:inline-flex; align-items:center; gap:9px; text-align:center; text-decoration:none; background:var(--accent); color:#fff; padding:13px 20px; border-radius:10px; font-weight:600; font-size:15px; transition:transform .25s, box-shadow .25s; box-shadow:0 1px 0 rgba(18,38,58,.06); }
-  .btn:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(31,78,95,.22); }
-  .btn svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; }
-  .src { display:inline-block; margin-top:14px; font-size:13px; color:var(--muted); text-decoration:none; border-bottom:1px dashed var(--line); padding-bottom:2px; transition:color .25s, border-color .25s; }
-  .src:hover { color:var(--accent); border-color:var(--accent); }
-
-  /* ---------- phone ---------- */
-  .visual { display:flex; flex-direction:column; align-items:center; gap:14px; }
-  .phone { position:relative; width:min(272px,72vw); background:var(--ink); border-radius:34px; padding:9px; box-shadow:0 18px 40px rgba(18,38,58,.18), 0 2px 0 rgba(255,255,255,.5) inset; transition:transform .5s cubic-bezier(.2,.7,.3,1), box-shadow .5s; }
-  .phone:hover { transform:translateY(-8px) rotate(-.6deg); box-shadow:0 28px 60px rgba(18,38,58,.24); }
-  .phone::after { content:""; position:absolute; top:16px; inset-inline-start:50%; margin-inline-start:-26px; width:52px; height:5px; border-radius:999px; background:rgba(255,255,255,.22); }
-  .screens { position:relative; border-radius:26px; overflow:hidden; background:#f7f3ea; line-height:0; }
-  .screen { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.03); transition:opacity .6s ease, transform .9s ease; }
-  .screen.first { position:relative; height:auto; }
-  .screen.on { opacity:1; transform:scale(1); z-index:1; }
-  .caption { font-size:13px; color:var(--muted); text-align:center; min-height:18px; transition:opacity .3s; }
-  .dots { display:flex; gap:7px; justify-content:center; }
-  .dot { width:7px; height:7px; padding:0; border:0; border-radius:50%; background:#cfc7b6; cursor:pointer; transition:background .3s, transform .3s; }
-  .dot.on { background:var(--accent); transform:scale(1.25); }
-  .dot:focus-visible, .chip:focus-visible, .btn:focus-visible, .src:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-
-  /* ---------- reveal ---------- */
-  .reveal { opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1); }
-  .reveal.in { opacity:1; transform:none; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior:auto; }
-    .reveal { opacity:1; transform:none; transition:none; }
-    .hero::before, .hero::after, .cue span::after { animation:none; }
-    .screen { transition:opacity .01s; }
-    .phone, .btn, .chip, .src { transition:none; }
-  }
-
-  /* ---------- footer ---------- */
-  .note { max-width:1060px; margin:0 auto; padding:26px 20px 56px; color:var(--muted); font-size:13.5px; line-height:1.95; border-top:1px solid var(--line); }
-  .note p { margin:0 0 8px; }
-  .dev { margin-top:18px; font-size:12.5px; }
-  .dev summary { cursor:pointer; color:var(--muted); opacity:.75; }
-  .dev p { margin:8px 0 0; opacity:.8; }
-  .dev a { color:inherit; }
+  .card { display:flex; gap:16px; align-items:center; }
+  .thumb { flex:0 0 auto; width:64px; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:var(--ink); padding:3px; }
+  .thumb img { display:block; width:100%; height:auto; border-radius:9px; }
+  .card .body { min-width:0; }
+  .small-line { max-width:860px; margin:0 auto; padding:0 20px 34px; }
+  .small-line a.item { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; text-decoration:none; color:var(--muted); font-size:13.5px; line-height:1.9; padding:12px 2px; border-top:1px solid var(--line); }
+  .small-line a.item b { color:var(--ink); font-weight:600; }
+  .small-line a.item:hover b { color:var(--accent); }
+  .small-line .dl { color:var(--accent); font-weight:600; white-space:nowrap; }
 </style>
 </head>
 <body>
 
-<nav class="bar" aria-label="التطبيقات">
+<nav class="bar">
   <div class="bar-in">
     <span class="bar-title">تطبيقات المحامي</span>
-    <div class="chips">
-      <a class="chip" href="#agenda">الأجندة القضائية</a>
-      <a class="chip" href="#meead">ميعاد</a>
-    </div>
+    <span class="back" style="border-color:transparent;background:transparent;color:var(--muted)">تحميل مباشر</span>
   </div>
 </nav>
 
@@ -121,169 +32,42 @@
   <div class="hero-in">
     <h1>تطبيقات المحامي</h1>
     <p>تطبيقات أندرويد للعمل القانوني اليومي، بالعربي، وتشتغل من غير إنترنت.</p>
-    <div class="sub"><span>تطبيقين</span><i class="dot-sep"></i><span>تحميل مباشر</span><i class="dot-sep"></i><span>من غير حساب</span></div>
-    <a class="cue" href="#agenda"><span></span> اتفرج على الشاشات</a>
   </div>
 </header>
 
-<main>
+<main class="entries">
+  <a class="card reveal" href="agenda.html">
+    <span class="thumb"><img src="shots/agenda-1.webp" width="430" height="932" alt=""></span>
+    <span class="body">
+      <h2>الأجندة القضائية <span class="badge">موقّع</span></h2>
+      <p>أجندتك الورقية اللي من النقابة، على الموبايل: الجلسات، التوكيلات، وأوراق المحاضرين.</p>
+      <span class="go">افتح صفحة التطبيق <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
+    </span>
+  </a>
 
-  <!-- ============ الأجندة القضائية ============ -->
-  <section class="app" id="agenda">
-    <div class="copy reveal">
-      <div class="head"><h2>الأجندة القضائية</h2><span class="badge">موقّع</span></div>
-      <p class="one">«البرنامج بيحوّل الأجندة الورقية اللي المحامي بيشتريها من النقابة العامة لأجندة إلكترونية، بنفس إحساس الأجندة الورقية عشان عين المحامي تبقى متعودة على اللي شافه، وباللغة القانونية.»</p>
-      <div class="cta">
-        <a class="btn" href="https://github.com/matef-hub/agenda/releases/download/v1.2.0/agenda-1.2.0.apk">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
-          تحميل الأجندة القضائية
-        </a>
-      </div>
-      <a class="src" href="https://github.com/matef-hub/agenda">صفحة التطبيق على GitHub</a>
-    </div>
-    <div class="visual reveal" data-gallery data-interval="4500">
-      <div class="phone">
-        <div class="screens">
-          <img class="screen on first" src="shots/agenda-1.webp" width="430" height="932" alt="الجلسات اليومية">
-          <img class="screen" src="shots/agenda-2.webp" width="430" height="932" alt="بيانات الجلسة والدعوى" loading="lazy" decoding="async">
-          <img class="screen" src="shots/agenda-3.webp" width="430" height="932" alt="التوكيلات" loading="lazy" decoding="async">
-        </div>
-      </div>
-      <div class="caption" data-caption>الجلسات اليومية</div>
-      <div class="dots" role="tablist" aria-label="شاشات الأجندة القضائية">
-        <button class="dot on" type="button" aria-label="الجلسات اليومية"></button>
-        <button class="dot" type="button" aria-label="بيانات الجلسة والدعوى"></button>
-        <button class="dot" type="button" aria-label="التوكيلات"></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ ميعاد ============ -->
-  <section class="app flip" id="meead">
-    <div class="copy reveal">
-      <div class="head"><h2>ميعاد</h2><span class="badge">موقّع</span></div>
-      <p class="one">يحسب آخر ميعاد للطعن أو الاستئناف أو المعارضة، ويعرض الطريق كله: الواقعة، القاعدة، أثر العطلات، والسند القانوني.</p>
-      <div class="cta">
-        <a class="btn" href="https://github.com/matef-hub/Egyptian-Legal-Deadlines-Calculator/releases/download/v1.1.6/meead-1.1.6.apk">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
-          تحميل ميعاد
-        </a>
-      </div>
-      <a class="src" href="https://github.com/matef-hub/Egyptian-Legal-Deadlines-Calculator">صفحة التطبيق على GitHub</a>
-    </div>
-    <div class="visual reveal" data-gallery data-interval="4200">
-      <div class="phone">
-        <div class="screens">
-          <img class="screen on first" src="shots/meead-1.webp" width="540" height="960" alt="الشاشة الرئيسية">
-          <img class="screen" src="shots/meead-2.webp" width="540" height="960" alt="حساب ميعاد جديد" loading="lazy" decoding="async">
-          <img class="screen" src="shots/meead-3.webp" width="540" height="960" alt="النتيجة وسلسلة الحساب" loading="lazy" decoding="async">
-        </div>
-      </div>
-      <div class="caption" data-caption>الشاشة الرئيسية</div>
-      <div class="dots" role="tablist" aria-label="شاشات ميعاد">
-        <button class="dot on" type="button" aria-label="الشاشة الرئيسية"></button>
-        <button class="dot" type="button" aria-label="حساب ميعاد جديد"></button>
-        <button class="dot" type="button" aria-label="النتيجة وسلسلة الحساب"></button>
-      </div>
-    </div>
-  </section>
-
+  <a class="card reveal" href="meead.html">
+    <span class="thumb"><img src="shots/meead-1.webp" width="540" height="960" alt=""></span>
+    <span class="body">
+      <h2>ميعاد <span class="badge">موقّع</span></h2>
+      <p>آخر ميعاد للطعن أو الاستئناف أو المعارضة، محسوب بالعطلات، ومعاه السند القانوني.</p>
+      <span class="go">افتح صفحة التطبيق <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
+    </span>
+  </a>
 </main>
 
-<div class="note">
-  <p>التطبيقين بيتثبتوا بالسماح بالتثبيت من مصدر غير معروف على الموبايل، مرة واحدة لكل ملف.</p>
-  <p>لو التحميل مفتحش معاك، افتح اللينك من متصفح الموبايل نفسه.</p>
-  <details class="dev">
-    <summary>للمهتمين بالبرمجة</summary>
-    <p>كل إصدار بيعدّي قبل النشر على بناء واختبارات آلية وفحص على إيميوليتور أندرويد، والكود كله مفتوح على GitHub. سجل التشغيل: <a href="https://github.com/matef-hub/agenda/actions">الأجندة القضائية</a> · <a href="https://github.com/matef-hub/Egyptian-Legal-Deadlines-Calculator/actions">ميعاد</a></p>
-  </details>
+<div class="small-line">
+  <a class="item" href="https://github.com/matef-hub/SmartLawyer/releases/download/v0.1.1/app-release.apk">
+    <b>SmartLawyer</b> <span class="badge test">تجريبي</span>
+    <span>عملاء وقضايا وجلسات — بيانات العملاء والقضايا والجلسات في مكان واحد على الموبايل.</span>
+    <span class="dl">تحميل</span>
+  </a>
 </div>
 
-<script>
-(function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+<div class="note">
+  <p>التطبيقات بتتثبت بالسماح بالتثبيت من مصدر غير معروف على الموبايل، مرة واحدة لكل ملف.</p>
+  <p>لو التحميل مفتحش معاك، افتح اللينك من متصفح الموبايل نفسه.</p>
+</div>
 
-  /* reveal on scroll */
-  var items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window) || reduce) {
-    for (var i = 0; i < items.length; i++) items[i].classList.add('in');
-  } else {
-    var ro = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    for (var j = 0; j < items.length; j++) ro.observe(items[j]);
-  }
-
-  /* screen galleries */
-  document.querySelectorAll('[data-gallery]').forEach(function (gal) {
-    var shots = [].slice.call(gal.querySelectorAll('.screen'));
-    var dots = [].slice.call(gal.querySelectorAll('.dot'));
-    var cap = gal.querySelector('[data-caption]');
-    var every = parseInt(gal.getAttribute('data-interval'), 10) || 4500;
-    var index = 0, timer = null;
-
-    function show(n) {
-      index = (n + shots.length) % shots.length;
-      shots.forEach(function (s, k) { s.classList.toggle('on', k === index); });
-      dots.forEach(function (d, k) { d.classList.toggle('on', k === index); });
-      if (cap) {
-        cap.style.opacity = 0;
-        setTimeout(function () {
-          cap.textContent = shots[index].getAttribute('alt') || '';
-          cap.style.opacity = 1;
-        }, 180);
-      }
-    }
-    function start() { if (!reduce && !timer) timer = setInterval(function () { show(index + 1); }, every); }
-    function stop() { if (timer) { clearInterval(timer); timer = null; } }
-
-    dots.forEach(function (d, k) {
-      d.addEventListener('click', function () { stop(); show(k); start(); });
-    });
-    gal.addEventListener('mouseenter', stop);
-    gal.addEventListener('mouseleave', start);
-    gal.addEventListener('focusin', stop);
-    gal.addEventListener('focusout', start);
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { e.isIntersecting ? start() : stop(); });
-      }, { threshold: 0.25 }).observe(gal);
-    } else { start(); }
-  });
-
-  /* reading progress */
-  var bar = document.querySelector('.bar');
-  if (bar) {
-    var ticking = false;
-    var paint = function () {
-      var h = document.documentElement.scrollHeight - window.innerHeight;
-      var p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
-      bar.style.setProperty('--progress', p.toFixed(3));
-      ticking = false;
-    };
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(paint); }
-    }, { passive: true });
-    paint();
-  }
-
-  /* active chip */
-  var chips = [].slice.call(document.querySelectorAll('.chip'));
-  var sections = chips.map(function (c) { return document.querySelector(c.getAttribute('href')); });
-  if ('IntersectionObserver' in window) {
-    var so = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var id = '#' + e.target.id;
-        chips.forEach(function (c) { c.classList.toggle('on', c.getAttribute('href') === id); });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(function (s) { if (s) so.observe(s); });
-  }
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
