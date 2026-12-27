@@ -3,70 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3ec">
 <title>تطبيقات المحامي</title>
+<meta name="description" content="تطبيقات أندرويد للعمل القانوني اليومي، بالعربي، وتشتغل من غير إنترنت.">
+<link rel="stylesheet" href="style.css">
 <style>
-  :root { --ink:#12263a; --muted:#5b6b7b; --bg:#f6f3ec; --card:#fffdf8; --line:#e3dccd; --accent:#1f4e5f; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--ink); }
-  header { padding:48px 20px 24px; text-align:center; }
-  header h1 { margin:0 0 8px; font-size:30px; }
-  header p { margin:0; color:var(--muted); }
-  .grid { display:grid; gap:18px; max-width:1060px; margin:0 auto; padding:8px 20px 48px; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; display:flex; flex-direction:column; }
-  .card h2 { margin:0 0 6px; font-size:20px; }
-  .card .tag { font-size:12px; color:var(--muted); margin-bottom:12px; }
-  .card p { margin:0 0 16px; line-height:1.7; font-size:15px; }
-  .meta { font-size:13px; color:var(--muted); margin-bottom:14px; }
-  .btn { display:block; text-align:center; text-decoration:none; background:var(--accent); color:#fff; padding:12px 16px; border-radius:10px; font-weight:600; margin-top:auto; }
-  .btn.secondary { background:transparent; color:var(--accent); border:1px solid var(--accent); }
-  .note { max-width:1060px; margin:0 auto 40px; padding:0 20px; color:var(--muted); font-size:14px; line-height:1.9; }
-  .badge { display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; background:#e8f0e9; color:#2c6e49; margin-inline-start:8px; }
-  .badge.test { background:#fdf0d5; color:#8a5a00; }
+  .card { display:flex; gap:16px; align-items:center; }
+  .thumb { flex:0 0 auto; width:64px; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:var(--ink); padding:3px; }
+  .thumb img { display:block; width:100%; height:auto; border-radius:9px; }
+  .card .body { min-width:0; }
+  .small-line { max-width:860px; margin:0 auto; padding:0 20px 34px; }
+  .small-line a.item { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; text-decoration:none; color:var(--muted); font-size:13.5px; line-height:1.9; padding:12px 2px; border-top:1px solid var(--line); }
+  .small-line a.item b { color:var(--ink); font-weight:600; }
+  .small-line a.item:hover b { color:var(--accent); }
+  .small-line .dl { color:var(--accent); font-weight:600; white-space:nowrap; }
 </style>
 </head>
 <body>
-<header>
-  <h1>تطبيقات المحامي</h1>
-  <p>تطبيقات أندرويد للعمل القانوني اليومي، بالعربي، وتشتغل من غير إنترنت.</p>
+
+<nav class="bar">
+  <div class="bar-in">
+    <span class="bar-title">تطبيقات المحامي</span>
+    <span class="back" style="border-color:transparent;background:transparent;color:var(--muted)">تحميل مباشر</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <h1>تطبيقات المحامي</h1>
+    <p>تطبيقات أندرويد للعمل القانوني اليومي، بالعربي، وتشتغل من غير إنترنت.</p>
+  </div>
 </header>
 
-<div class="grid">
-  <div class="card">
-    <h2>ميعاد <span class="badge">موقّع</span></h2>
-    <div class="tag">حساب المواعيد القانونية</div>
-    <p>يحسب الميعاد الإجرائي بالأيام، ويعرض الطريق كله: الواقعة، القاعدة، أثر العطلات، والسند القانوني.</p>
-    <div class="meta">الإصدار 1.1.4 · أندرويد 7+</div>
-    <a class="btn" href="https://github.com/matef-hub/Egyptian-Legal-Deadlines-Calculator/releases/download/v1.1.4/meead-1.1.4.apk">تحميل</a>
-  </div>
+<main class="entries">
+  <a class="card reveal" href="agenda.html">
+    <span class="thumb"><img src="shots/agenda-1.webp" width="430" height="932" alt=""></span>
+    <span class="body">
+      <h2>الأجندة القضائية <span class="badge">موقّع</span></h2>
+      <p>أجندتك الورقية اللي من النقابة، على الموبايل: الجلسات، التوكيلات، وأوراق المحاضرين.</p>
+      <span class="go">افتح صفحة التطبيق <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
+    </span>
+  </a>
 
-  <div class="card">
-    <h2>الأجندة القضائية <span class="badge test">تجريبي</span></h2>
-    <div class="tag">جلسات وتوكيلات وأوراق محضرين</div>
-    <p>جلساتك اليومية، التوكيلات، أوراق المحضرين والأعمال الإدارية، مع استرجاع بيانات الجلسة السابقة برقم الدعوى.</p>
-    <div class="meta">نسخة تجريبية · حوالي 100 ميجا · أندرويد 7+</div>
-    <a class="btn" href="https://github.com/matef-hub/agenda/releases/download/v0.1.0-test.2/app-arm64-v8a-debug.apk">تحميل</a>
-  </div>
+  <a class="card reveal" href="meead.html">
+    <span class="thumb"><img src="shots/meead-1.webp" width="540" height="960" alt=""></span>
+    <span class="body">
+      <h2>ميعاد <span class="badge">موقّع</span></h2>
+      <p>آخر ميعاد للطعن أو الاستئناف أو المعارضة، محسوب بالعطلات، ومعاه السند القانوني.</p>
+      <span class="go">افتح صفحة التطبيق <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
+    </span>
+  </a>
+</main>
 
-  <div class="card">
-    <h2>SmartLawyer <span class="badge test">تجريبي</span></h2>
-    <div class="tag">عملاء وقضايا وجلسات</div>
-    <p>بيانات العملاء والقضايا والجلسات في مكان واحد على الموبايل.</p>
-    <div class="meta">نسخة تجريبية · أندرويد 8+</div>
-    <a class="btn" href="https://github.com/matef-hub/SmartLawyer/releases/download/v0.1.1/app-release.apk">تحميل</a>
-  </div>
-
-  <div class="card">
-    <h2>أجندة المحامي الذكية <span class="badge test">تجريبي</span></h2>
-    <div class="tag">أجندة المحاكم اليومية</div>
-    <p>جلسات النهارده ومواعيدها، بيانات القضية، حالة الجلسة، وإحصائيات سريعة، مع نسخ احتياطي اختياري على Google Drive.</p>
-    <div class="meta">نسخة تجريبية · أندرويد 7+</div>
-    <a class="btn" href="https://github.com/matef-hub/SmartLawyerAgenda/releases/download/v0.1.0-test.1/app-debug.apk">تحميل</a>
-  </div>
+<div class="small-line">
+  <a class="item" href="https://github.com/matef-hub/SmartLawyer/releases/download/v0.1.1/app-release.apk">
+    <b>SmartLawyer</b> <span class="badge test">تجريبي</span>
+    <span>عملاء وقضايا وجلسات — بيانات العملاء والقضايا والجلسات في مكان واحد على الموبايل.</span>
+    <span class="dl">تحميل</span>
+  </a>
 </div>
 
 <div class="note">
-  النسخ المعلّمة بـ«تجريبي» مش نسخ متجر، وبتتثبت بالسماح بالتثبيت من مصدر غير معروف على الموبايل.<br>
-  لو التحميل مفتحش معاك، افتح اللينك من متصفح الموبايل نفسه.
+  <p>التطبيقات بتتثبت بالسماح بالتثبيت من مصدر غير معروف على الموبايل، مرة واحدة لكل ملف.</p>
+  <p>لو التحميل مفتحش معاك، افتح اللينك من متصفح الموبايل نفسه.</p>
 </div>
+
+<script src="app.js"></script>
 </body>
 </html>

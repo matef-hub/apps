@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3ec">
+<title>الأجندة القضائية — تطبيقات المحامي</title>
+<meta name="description" content="الأجندة القضائية: أجندتك الورقية اللي من النقابة، على الموبايل. جلسات النهارده، التوكيلات، وأوراق المحاضرين.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="bar">
+  <div class="bar-in">
+    <a class="bar-title" href="index.html">تطبيقات المحامي</a>
+    <a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> كل التطبيقات</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <h1>الأجندة القضائية <span class="badge">موقّع</span></h1>
+    <p>أجندتك الورقية اللي من النقابة، على الموبايل.</p>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="copy reveal">
+    <p class="one">«البرنامج بيحوّل الأجندة الورقية اللي المحامي بيشتريها من النقابة العامة لأجندة إلكترونية، بنفس إحساس الأجندة الورقية عشان عين المحامي تبقى متعودة على اللي شافه، وباللغة القانونية.»</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/matef-hub/agenda/releases/download/v1.2.0/agenda-1.2.0.apk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
+        تحميل الأجندة القضائية
+      </a>
+    </div>
+    <a class="src" href="https://github.com/matef-hub/agenda">صفحة التطبيق على GitHub</a>
+  </div>
+
+  <div class="visual reveal" data-gallery data-interval="4500">
+    <div class="phone">
+      <div class="screens">
+        <img class="screen on first" src="shots/agenda-1.webp" width="430" height="932" alt="الجلسات اليومية">
+        <img class="screen" src="shots/agenda-2.webp" width="430" height="932" alt="بيانات الجلسة والدعوى" loading="lazy" decoding="async">
+        <img class="screen" src="shots/agenda-3.webp" width="430" height="932" alt="التوكيلات" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="caption" data-caption>الجلسات اليومية</div>
+    <div class="dots" role="tablist" aria-label="شاشات الأجندة القضائية">
+      <button class="dot on" type="button" aria-label="الجلسات اليومية"></button>
+      <button class="dot" type="button" aria-label="بيانات الجلسة والدعوى"></button>
+      <button class="dot" type="button" aria-label="التوكيلات"></button>
+    </div>
+  </div>
+</main>
+
+<div class="note">
+  <p>التطبيق بيتثبت بالسماح بالتثبيت من مصدر غير معروف على الموبايل، مرة واحدة.</p>
+  <p>لو التحميل مفتحش معاك، افتح اللينك من متصفح الموبايل نفسه.</p>
+  <p>شوف كمان: <a href="meead.html">ميعاد</a> — حساب المواعيد القانونية.</p>
+  <details class="dev">
+    <summary>للمهتمين بالبرمجة</summary>
+    <p>كل إصدار بيعدّي قبل النشر على بناء واختبارات آلية وفحص على إيميوليتور أندرويد، والكود كله مفتوح على GitHub. سجل التشغيل: <a href="https://github.com/matef-hub/agenda/actions">GitHub Actions</a></p>
+  </details>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

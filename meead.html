@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3ec">
+<title>ميعاد — تطبيقات المحامي</title>
+<meta name="description" content="ميعاد: يحسب آخر ميعاد للطعن أو الاستئناف أو المعارضة، ويعرض الطريق كله حتى السند القانوني.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="bar">
+  <div class="bar-in">
+    <a class="bar-title" href="index.html">تطبيقات المحامي</a>
+    <a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> كل التطبيقات</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <h1>ميعاد <span class="badge">موقّع</span></h1>
+    <p>آخر ميعاد لإجراء معيّن، محسوب بالعطلات، ومعاه السند.</p>
+  </div>
+</header>
+
+<main class="stage flip">
+  <div class="copy reveal">
+    <p class="one">يحسب آخر ميعاد للطعن أو الاستئناف أو المعارضة، ويعرض الطريق كله مش النتيجة بس: الواقعة، القاعدة، أثر العطلات، والسند القانوني.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/matef-hub/Egyptian-Legal-Deadlines-Calculator/releases/download/v1.1.6/meead-1.1.6.apk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
+        تحميل ميعاد
+      </a>
+    </div>
+    <a class="src" href="https://github.com/matef-hub/Egyptian-Legal-Deadlines-Calculator">صفحة التطبيق على GitHub</a>
+  </div>
+
+  <div class="visual reveal" data-gallery data-interval="4200">
+    <div class="phone">
+      <div class="screens">
+        <img class="screen on first" src="shots/meead-1.webp" width="540" height="960" alt="الشاشة الرئيسية">
+        <img class="screen" src="shots/meead-2.webp" width="540" height="960" alt="حساب ميعاد جديد" loading="lazy" decoding="async">
+        <img class="screen" src="shots/meead-3.webp" width="540" height="960" alt="النتيجة وسلسلة الحساب" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="caption" data-caption>الشاشة الرئيسية</div>
+    <div class="dots" role="tablist" aria-label="شاشات ميعاد">
+      <button class="dot on" type="button" aria-label="الشاشة الرئيسية"></button>
+      <button class="dot" type="button" aria-label="حساب ميعاد جديد"></button>
+      <button class="dot" type="button" aria-label="النتيجة وسلسلة الحساب"></button>
+    </div>
+  </div>
+</main>
+
+<div class="note">
+  <p>التطبيق بيتثبت بالسماح بالتثبيت من مصدر غير معروف على الموبايل، مرة واحدة.</p>
+  <p>لو التحميل مفتحش معاك، افتح اللينك من متصفح الموبايل نفسه.</p>
+  <p>شوف كمان: <a href="agenda.html">الأجندة القضائية</a> — أجندتك اليومية على الموبايل.</p>
+  <details class="dev">
+    <summary>للمهتمين بالبرمجة</summary>
+    <p>كل إصدار بيعدّي قبل النشر على بناء واختبارات آلية وفحص على إيميوليتور أندرويد، والكود كله مفتوح على GitHub. سجل التشغيل: <a href="https://github.com/matef-hub/Egyptian-Legal-Deadlines-Calculator/actions">GitHub Actions</a></p>
+  </details>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
